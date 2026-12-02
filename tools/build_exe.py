@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON = os.path.join(ROOT, "assets", "icon.ico")
 TM_DIR = os.path.join(ROOT, "tm")
 ENTRY = os.path.join(ROOT, "tools", "setup.py")
-VERSION = "1.0.0.0"
+VERSION = "1.1.0.0"
 # 产物名带版本与架构：下载目录里能区分新旧，32 位机器看到 x64 即知需改用 bat
 OUT_NAME = "LabWindowsCVI-zh_CN-v%s-x64.exe" % ".".join(VERSION.split(".")[:2])
 

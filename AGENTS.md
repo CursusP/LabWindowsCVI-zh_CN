@@ -92,10 +92,10 @@ and look at the window. Do not claim a UI fix without that step.
 
 ## Installer behaviour
 
-`tools/setup.py` is packaged by Nuitka into `dist\LabWindowsCVI-zh_CN-v1.0-x64.exe`.
+`tools/setup.py` is packaged by Nuitka into `dist\LabWindowsCVI-zh_CN-v1.1-x64.exe`.
 
 ```bat
-LabWindowsCVI-zh_CN-v1.0-x64.exe [--cvi DIR] [--restore] [--yes] [--check] [--dry-run] [--json]
+LabWindowsCVI-zh_CN-v1.1-x64.exe [--cvi DIR] [--restore] [--yes] [--check] [--dry-run] [--json]
 ```
 
 Exit codes: `0` success · `1` nothing to do / not found · `2` CVI running ·

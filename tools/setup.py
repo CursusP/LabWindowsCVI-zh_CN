@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 import cviroot
 
 APP = "LabWindowsCVI-zh_CN"
-VERSION = "v1.0"
+VERSION = "v1.1"
 # 供 --json 输出与调用方判定；人类模式的输出仍是纯文本
 RESULT = {"files": [], "warnings": []}
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0
