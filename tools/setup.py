@@ -7,6 +7,11 @@
 载荷与备份放在 %LOCALAPPDATA%\\LabWindowsCVI-zh_CN\\，不依赖 exe 所在目录
 （exe 常被放在下载目录甚至临时目录，卸载风险高）。
 
+脚本/代理调用：
+  --check     只报告状态、进程占用、可写性与备份，不安装
+  --dry-run   生成载荷并列出将写入的文件，不修改安装目录
+  --json      输出单个 JSON 对象（隐含 --yes）
+
 退出码：
   0 成功（或已请求提权，实际工作在提权后的进程里）
   1 无需操作、用户放弃，或未找到 CVI 安装目录
@@ -17,6 +22,7 @@
   9 未预期异常
 """
 import argparse
+import io
 import json
 import os
 import shutil
@@ -31,6 +37,8 @@ import cviroot
 
 APP = "LabWindowsCVI-zh_CN"
 VERSION = "v1.0"
+# 供 --json 输出与调用方判定；人类模式的输出仍是纯文本
+RESULT = {"files": [], "warnings": []}
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 # 备份归属于哪一份 CVI 安装。只取原地改写的二进制体积——它们打补丁前后大小不变，
 # 而 bin\cvimsgs.txt 是整份重写（461019 → 333173 字节），
@@ -38,9 +46,14 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 FP_FILES = ("cvi.exe", "cvi.dll", "compile.exe")
 
 
-def base_dir():
+def base_path():
+    """工作目录路径，不创建。--check 需要在不落盘的情况下判断备份是否存在。"""
     root = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
-    d = os.path.join(root, APP)
+    return os.path.join(root, APP)
+
+
+def base_dir():
+    d = base_path()
     os.makedirs(d, exist_ok=True)
     return d
 
@@ -329,7 +342,42 @@ def rollback(cvi, backup, written):
 
 # ---------------------------------------------------------------- 主流程
 
-def install(cvi, base):
+def check(cvi):
+    """只读预检：状态、进程占用、可写性、备份，不安装也不提权。
+
+    `can_write()` 会在安装根目录建一个空探针文件再删掉，除此之外不改动任何东西；
+    不用 ACL 字符串判断，是因为它在 UAC 过滤令牌下会给出相反结论。
+    """
+    patched = is_patched(cvi)
+    running = cvi_running()
+    writable = can_write(cvi)
+    admin = is_admin()
+    base = base_path()
+    backup = os.path.join(base, "backup")
+    warn = check_meta(base, cvi)
+
+    print("\n安装目录：%s" % cvi)
+    print("当前状态：%s" % ("中文" if patched else "英文"))
+    print("CVI 进程：%s" % ("运行中" if running else "未运行"))
+    print("目录可写：%s%s" % ("是" if writable else "否",
+                            "" if writable or admin else "（安装时将请求管理员权限）"))
+    print("已有备份：%s" % ("是，%s" % backup if os.path.isdir(backup) else "无"))
+
+    RESULT.update({"cvi": cvi, "status": "chinese" if patched else "english",
+                   "running": running, "writable": writable,
+                   "needsElevation": bool(not writable and not admin)})
+    if warn:
+        RESULT["warnings"].append(warn)
+        print("\n[注意] %s" % warn)
+
+    if running:
+        print("\n结论：请先关闭 LabWindows/CVI。")
+        return 2
+    print("\n结论：%s" % ("当前已是中文，可用 --restore 还原。" if patched else "可以安装。"))
+    return 0
+
+
+def install(cvi, base, dry=False):
     try:
         import make_payload          # 只有安装路径需要它（连带 pefile），还原路径不导入
     except ImportError as exc:
@@ -371,6 +419,14 @@ def install(cvi, base):
     if not files:
         print("\n[中止] 没有生成任何补丁文件。")
         return 3
+    RESULT["files"] = list(files)
+
+    if dry:
+        print("\n[预演] 将写入 %d 个文件（安装目录未修改）：" % len(files))
+        for rel in files:
+            print("   %s" % rel.replace("\\", "/"))
+        print("\n预演结束。去掉 --dry-run 即执行安装。")
+        return 0
 
     print("\n[2/3] 备份原始文件")
     try:
@@ -430,15 +486,7 @@ def restore(cvi, base):
     return 0
 
 
-def main():
-    ap = argparse.ArgumentParser(add_help=True)
-    ap.add_argument("--cvi", default=None, help="CVI 安装根目录；省略则自动探测")
-    ap.add_argument("--restore", action="store_true", help="还原英文")
-    ap.add_argument("--yes", action="store_true", help="不等待按键（脚本调用）")
-    ap.add_argument("--version", action="version", version="%(prog)s " + VERSION)
-    ap.add_argument("--elevated", action="store_true", help=argparse.SUPPRESS)
-    a = ap.parse_args()
-
+def run(a):
     print("=" * 58)
     print("  LabWindows/CVI 2015 汉化包  %s" % VERSION)
     print("=" * 58)
@@ -447,16 +495,27 @@ def main():
         cvi = cviroot.find(a.cvi)
     except SystemExit as e:
         print(e)
+        RESULT["error"] = "not_found"
         if not a.yes:
             input("\n按回车退出 ...")
         return 1
 
+    if a.check:
+        return check(cvi)
+
     print("\n安装目录：%s" % cvi)
     patched = is_patched(cvi)
     print("当前状态：%s" % ("中文" if patched else "英文"))
+    RESULT.update({"cvi": cvi, "status": "chinese" if patched else "english"})
+
+    # 预演只写入 %LOCALAPPDATA% 下的载荷目录，不碰安装目录，因此不需要提权
+    if a.dry_run:
+        RESULT["action"] = "install"
+        return install(cvi, base_dir(), dry=True)
 
     # 只在真的写不进去时才提权：便携安装、已提权的终端、非 Program Files 都不打扰用户
     if not can_write(cvi) and not is_admin():
+        RESULT["needsElevation"] = True
         if a.elevated:
             print("\n[中止] 已请求管理员权限，但仍无法写入该目录。")
             print("       请检查目录只读属性或安全设置。")
@@ -474,15 +533,18 @@ def main():
 
     try:
         if a.restore:
+            RESULT["action"] = "restore"
             rc = restore(cvi, base_dir())
         elif patched:
             print("\n[提示] 这个安装目录已经是中文，不需要再安装。")
             if not a.yes and ask("       是否还原成英文？[y/N] ") in ("y", "yes"):
+                RESULT["action"] = "restore"
                 rc = restore(cvi, base_dir())
             else:
                 print("       未做任何更改。")
                 rc = 1
         else:
+            RESULT["action"] = "install"
             rc = install(cvi, base_dir())
     except SystemExit as e:
         print("\n%s" % e)
@@ -493,6 +555,56 @@ def main():
 
     if not a.yes:
         input("\n按回车退出 ...")
+    return rc
+
+
+def main():
+    ap = argparse.ArgumentParser(add_help=True)
+    ap.add_argument("--cvi", default=None, help="CVI 安装根目录；省略则自动探测")
+    ap.add_argument("--restore", action="store_true", help="还原英文")
+    ap.add_argument("--check", action="store_true",
+                    help="只报告状态、进程占用与可写性，不安装")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="生成载荷并列出将写入的文件，不修改安装目录")
+    ap.add_argument("--json", action="store_true",
+                    help="以 JSON 输出结果；隐含 --yes，适合脚本调用")
+    ap.add_argument("--yes", action="store_true", help="不等待按键（脚本调用）")
+    ap.add_argument("--version", action="version", version="%(prog)s " + VERSION)
+    ap.add_argument("--elevated", action="store_true", help=argparse.SUPPRESS)
+    a = ap.parse_args()
+
+    if a.json:
+        a.yes = True
+
+    # JSON 模式把普通输出收进缓冲区，最后只在 stdout 留一个 JSON 对象
+    cap, real = None, sys.stdout
+    if a.json:
+        cap = io.StringIO()
+        sys.stdout = cap
+
+    try:
+        rc = run(a)
+    except Exception as e:                     # 兜底：JSON 调用方也要拿到结构化结果
+        print("\n[异常] %s: %s" % (type(e).__name__, e))
+        rc = 9
+    finally:
+        if cap:
+            sys.stdout = real
+
+    if cap:
+        out = {"schema": 1, "app": APP, "version": VERSION,
+               "action": RESULT.get("action", "check" if a.check else "none"),
+               "check": bool(a.check), "dryRun": bool(a.dry_run),
+               "ok": rc == 0, "exitCode": rc,
+               "cvi": RESULT.get("cvi"), "status": RESULT.get("status"),
+               "running": RESULT.get("running"), "writable": RESULT.get("writable"),
+               "needsElevation": RESULT.get("needsElevation", False),
+               "files": [f.replace("\\", "/") for f in RESULT.get("files", [])],
+               "warnings": RESULT.get("warnings", []),
+               "log": cap.getvalue().splitlines()}
+        if RESULT.get("error"):
+            out["error"] = RESULT["error"]
+        print(json.dumps(out, ensure_ascii=False, indent=1))
     return rc
 
 
