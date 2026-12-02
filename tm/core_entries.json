@@ -479,7 +479,7 @@
   },
   {
    "src": "Ink Set:",
-   "zh": "墨水集合：",
+   "zh": "墨迹集：",
    "cat": "对话框标签",
    "action": "translate"
   },
@@ -1359,6 +1359,1056 @@
    "zh": "National Instruments",
    "cat": "不应翻译",
    "action": "keep"
+  },
+  {
+   "src": "UI to Code Converter",
+   "zh": "界面转代码",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "面板标题/窗口标题",
+   "action": "translate"
+  },
+  {
+   "src": "File",
+   "zh": "文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "菜单",
+   "action": "translate"
+  },
+  {
+   "src": "__Panel function name:",
+   "zh": "面板函数名：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "标签",
+   "action": "translate"
+  },
+  {
+   "src": "__Menubar function name:",
+   "zh": "菜单栏函数名：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "标签",
+   "action": "translate"
+  },
+  {
+   "src": "UI Panels",
+   "zh": "界面面板",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "选项卡",
+   "action": "translate"
+  },
+  {
+   "src": "UI Menubars",
+   "zh": "界面菜单栏",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "选项卡",
+   "action": "translate"
+  },
+  {
+   "src": "Build Function:",
+   "zh": "生成函数：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "列标题",
+   "action": "translate"
+  },
+  {
+   "src": "__Add",
+   "zh": "添加",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "A__dd",
+   "zh": "添加",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮（菜单栏页）",
+   "action": "translate"
+  },
+  {
+   "src": "__Cut",
+   "zh": "剪切",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "C__ut",
+   "zh": "剪切",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮（菜单栏页）",
+   "action": "translate"
+  },
+  {
+   "src": "Output Target",
+   "zh": "输出目标",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "分组",
+   "action": "translate"
+  },
+  {
+   "src": "__Build Files",
+   "zh": "生成文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "Over__write Files",
+   "zh": "覆盖文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "__Header File:",
+   "zh": "头文件：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "标签",
+   "action": "translate"
+  },
+  {
+   "src": "__Source File:",
+   "zh": "源文件：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "标签",
+   "action": "translate"
+  },
+  {
+   "src": "Output to S__TDIO",
+   "zh": "输出到标准输出",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "__Visible",
+   "zh": "可见",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "Options",
+   "zh": "选项",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "分组",
+   "action": "translate"
+  },
+  {
+   "src": "S__kip default attributes",
+   "zh": "跳过默认属性",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "I__nit variables to zero",
+   "zh": "变量初始化为零",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "__Include error-checking",
+   "zh": "包含错误检查",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "Us__e \"errChk\" macro",
+   "zh": "使用 errChk 宏",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框",
+   "action": "translate"
+  },
+  {
+   "src": "__Generate Code",
+   "zh": "生成代码",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "He__lp",
+   "zh": "帮助",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "__Quit",
+   "zh": "退出",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Generating Code...",
+   "zh": "正在生成代码...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "进度提示",
+   "action": "translate"
+  },
+  {
+   "src": "Please wait...",
+   "zh": "请稍候...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "进度提示",
+   "action": "translate"
+  },
+  {
+   "src": "Loading .tui file...",
+   "zh": "加载 .tui 文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "进度提示",
+   "action": "translate"
+  },
+  {
+   "src": "You must specify both output file paths.",
+   "zh": "必须同时指定两个输出文件路径。",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Invalid output file.",
+   "zh": "输出文件无效。",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Do you want to overwrite existing files?",
+   "zh": "是否覆盖已有文件？",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "询问",
+   "action": "translate"
+  },
+  {
+   "src": "Could not open declaration header file.",
+   "zh": "无法打开声明头文件。",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Could not open output source file",
+   "zh": "无法打开输出源文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "You must specify different header and source files.",
+   "zh": "头文件与源文件必须不同。",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Select a user interface resource file...",
+   "zh": "选择用户界面资源文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "文件对话框",
+   "action": "translate"
+  },
+  {
+   "src": "Select file for variable declarations...",
+   "zh": "选择变量声明文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "文件对话框",
+   "action": "translate"
+  },
+  {
+   "src": "Select file for UI function calls...",
+   "zh": "选择界面函数调用文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "文件对话框",
+   "action": "translate"
+  },
+  {
+   "src": "Extract Panels...",
+   "zh": "提取面板...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Extract Menubars",
+   "zh": "提取菜单栏",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Panels in user interface file:",
+   "zh": "界面文件中的面板：",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "标签",
+   "action": "translate"
+  },
+  {
+   "src": "UIConv Error",
+   "zh": "界面转换错误",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "对话框标题",
+   "action": "translate"
+  },
+  {
+   "src": "UIConv Warning",
+   "zh": "界面转换警告",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "对话框标题",
+   "action": "translate"
+  },
+  {
+   "src": "UIConv FATAL Error",
+   "zh": "界面转换致命错误",
+   "cat": "工具界面",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "对话框标题",
+   "action": "translate"
+  },
+  {
+   "src": "CVI GUI Localization Utility",
+   "zh": "CVI 界面本地化工具",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "窗口标题",
+   "action": "translate"
+  },
+  {
+   "src": "User Interface Localizer",
+   "zh": "界面本地化工具",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "面板标题",
+   "action": "translate"
+  },
+  {
+   "src": "Load UI resource file...",
+   "zh": "加载界面资源文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "菜单项",
+   "action": "translate"
+  },
+  {
+   "src": "Export Language Resource file...",
+   "zh": "导出语言资源文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "菜单项",
+   "action": "translate"
+  },
+  {
+   "src": "Import Language Resource file...",
+   "zh": "导入语言资源文件...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "菜单项",
+   "action": "translate"
+  },
+  {
+   "src": "Import strings from dictionary...",
+   "zh": "从词典导入字符串...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "菜单项",
+   "action": "translate"
+  },
+  {
+   "src": "Export strings to dictionary...",
+   "zh": "导出字符串到词典...",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "菜单项",
+   "action": "translate"
+  },
+  {
+   "src": "<<< __Close",
+   "zh": "<<< 关闭",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "__Open >>>",
+   "zh": "打开 >>>",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Clear Translations?",
+   "zh": "清除译文？",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "询问",
+   "action": "translate"
+  },
+  {
+   "src": "This will discard the translations for all the strings in the user interface. Continue?",
+   "zh": "这会丢弃用户界面中所有字符串的译文。是否继续？",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "询问正文",
+   "action": "translate"
+  },
+  {
+   "src": "Existing Dictionary Selected",
+   "zh": "已选择现有词典文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "对话框标题",
+   "action": "translate"
+  },
+  {
+   "src": "Replace",
+   "zh": "替换",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Merge",
+   "zh": "合并",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Cancel",
+   "zh": "取消",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "No UI object is currently selected",
+   "zh": "当前未选择界面对象",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Strings successfully exported to Dictionary file",
+   "zh": "字符串已成功导出到词典文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Strings successfully imported from Dictionary file",
+   "zh": "已从词典文件成功导入字符串",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Strings successfully exported to Language Resource file",
+   "zh": "字符串已成功导出到语言资源文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Strings successfully imported from Language Resource file",
+   "zh": "已从语言资源文件成功导入字符串",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Strings successfully exported to Dictionary file and Language Resource file",
+   "zh": "字符串已成功导出到词典文件与语言资源文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Unable to load uir or tui file",
+   "zh": "无法加载 uir 或 tui 文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Out of memory",
+   "zh": "内存不足",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "File access error",
+   "zh": "文件访问错误",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "No strings available for export.  No dictionary created.",
+   "zh": "没有可导出的字符串，未创建词典。",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "提示",
+   "action": "translate"
+  },
+  {
+   "src": "Unspecified error",
+   "zh": "未指定的错误",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Resolve Ambiguity",
+   "zh": "解决歧义冲突",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "对话框标题",
+   "action": "translate"
+  },
+  {
+   "src": "Preview MenuBar",
+   "zh": "预览菜单栏",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "Collapse All",
+   "zh": "全部折叠",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "按钮",
+   "action": "translate"
+  },
+  {
+   "src": "LabWindows/CVI Message",
+   "zh": "LabWindows/CVI 消息",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "消息框标题",
+   "action": "translate"
+  },
+  {
+   "src": "Unable to open file",
+   "zh": "无法打开文件",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "(File not found)",
+   "zh": "（找不到文件）",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "错误信息",
+   "action": "translate"
+  },
+  {
+   "src": "Panel title",
+   "zh": "面板标题",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Menu item name",
+   "zh": "菜单项名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Control label",
+   "zh": "控件标签",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Tooltip text",
+   "zh": "提示文本",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Default value",
+   "zh": "默认值",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "On text",
+   "zh": "开文本",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Off text",
+   "zh": "关文本",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Item Labels",
+   "zh": "项标签",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Item Values",
+   "zh": "项值",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Column Labels",
+   "zh": "列标签",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Row Labels",
+   "zh": "行标签",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Cell Values",
+   "zh": "单元格值",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Tab Labels",
+   "zh": "标签页标签",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "X Axis",
+   "zh": "X 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Y Axis",
+   "zh": "Y 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Bottom X Axis",
+   "zh": "底部 X 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Top X Axis",
+   "zh": "顶部 X 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Left Y Axis",
+   "zh": "左侧 Y 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Right Y Axis",
+   "zh": "右侧 Y 轴",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Annotation Captions",
+   "zh": "标注标题",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Bottom X axis name",
+   "zh": "底部 X 轴名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Top X axis name",
+   "zh": "顶部 X 轴名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Left Y axis name",
+   "zh": "左侧 Y 轴名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Right Y axis name",
+   "zh": "右侧 Y 轴名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "X axis name",
+   "zh": "X 轴名称",
+   "cat": "工具界面",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "属性树",
+   "action": "translate"
+  },
+  {
+   "src": "Sh__ow skipped attributes \nas commented code",
+   "zh": "显示跳过的属性\n为注释代码",
+   "cat": "工具界面",
+   "action": "translate",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "复选框（两行）"
+  },
+  {
+   "src": "This may take a few minutes if there \nare large bitmaps in the .tui file.",
+   "zh": "如果 .tui 文件里含大位图，\n可能需要几分钟。",
+   "cat": "工具界面",
+   "action": "translate",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "进度提示（两行）"
+  },
+  {
+   "src": "Successfully generated the following functions:/n/n",
+   "zh": "已成功生成以下函数：\n\n",
+   "cat": "工具界面",
+   "action": "translate",
+   "files": [
+    "bin\\uiconv.exe"
+   ],
+   "note": "完成提示"
+  },
+  {
+   "src": "You have selected an existing Dictionary file.\nWould you like to replace the file or merge new \nentries with the existing ones?",
+   "zh": "所选词典文件已存在。\n要替换该文件，还是把新条目\n合并到现有文件中？",
+   "cat": "工具界面",
+   "action": "translate",
+   "files": [
+    "bin\\localui.exe"
+   ],
+   "note": "询问正文（三行）"
   }
  ]
 }

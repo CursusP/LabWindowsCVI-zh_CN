@@ -60,13 +60,17 @@ def write_bytes(path, data):
         f.write(data)
 
 
-def is_safe_to_patch(src):
+def is_safe_to_patch(src, files=None):
     """仅当该串明确是“给人看的短语/标签”时才允许改写。
-    单 token（无空格且不以冒号结尾）一律不自动改：它极可能同时是类名/配置值/命令键。"""
+
+    单 token（无空格且不以冒号结尾）默认不改：它极可能同时是类名/配置值/命令键。
+    但工具面板的按钮标签本来就是单 token（Add / Quit / Help），这类条目在词表里
+    显式写上 "files" 限定只作用于哪几个文件，才放行——范围收窄到“这一个二进制里
+    的这一个槽位”，风险可控。"""
     if src.strip().lower() in CLASS_BLACKLIST:
         return False
     if " " not in src and not src.rstrip().endswith(":"):
-        return False
+        return bool(files)
     return True
 
 
@@ -83,7 +87,7 @@ def load_tm():
         if e.get("action") != "translate":
             continue
         src, zh = e["src"], e.get("zh", "")
-        if not is_safe_to_patch(src):
+        if not is_safe_to_patch(src, e.get("files")):
             continue
         if not zh or zh == src:
             continue
@@ -96,6 +100,7 @@ def load_tm():
                 "   原文必须为 ASCII，译文必须能编码为 GBK。" % (src, zh, exc)
             )
         items.append({"src": src, "zh": zh, "cat": e.get("cat", ""),
+                      "files": e.get("files"),
                       "src_b": src_b, "zh_b": zh_b})
     return items
 
@@ -232,6 +237,9 @@ def cmd_apply(args):
                 slots.setdefault(nb, []).extend((sec, p) for p in positions)
 
         for it in tm:
+            # 条目可限定只作用于某些文件：同名短标签在别的二进制里可能是键名
+            if it["files"] and rel not in it["files"]:
+                continue
             hits = slots.get(it["src"].encode("ascii")) or []
             if not hits:
                 continue
