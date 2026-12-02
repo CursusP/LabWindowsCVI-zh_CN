@@ -1,0 +1,39 @@
+# LabWindows/CVI 2015 简体中文语言包
+
+> 非官方汉化补丁：在本机读取已安装的 LabWindows/CVI 2015（15.0.0.408，32 位），
+> 原地覆写 `.rdata`/`.data` 中的 NUL 结尾 ASCII 字面量与 `bin\cvimsgs.txt`，
+> 不修改代码、PE 结构、工程文件与生成代码。仓库不含任何 NI 二进制文件。
+
+## 主要文档
+
+- [README.md](README.md)：安装、还原、退出码、源码构建、故障排查
+- [AGENTS.md](AGENTS.md)：构建与校验命令、译文数据格式、硬性约束（供自动化代理）
+- [docs/COVERAGE.md](docs/COVERAGE.md)：覆盖率口径、分区明细、已知范围限制
+- [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)：三条文本通道、原地覆盖的字节约束
+- [docs/GLOSSARY.md](docs/GLOSSARY.md)：术语与译名约定
+- [docs/UNTRANSLATED.md](docs/UNTRANSLATED.md)：按设计保留英文的条目及逐条判定
+- [CHANGELOG.md](CHANGELOG.md)：版本变更
+- [NOTICE](NOTICE)：分层授权（代码 MIT，译文 CC BY-NC-SA 4.0）
+
+## 命令
+
+- 生成载荷：`python tools/make_payload.py --cvi "<CVI 安装根目录>"`
+- 译文表检查：`python tools/lint_tm.py`
+- 补丁校验：`python tools/patch.py verify --dir payload`
+- 消息目录校验：`python tools/msgpatch.py verify --src "<CVI>\bin" --dir payload\bin`
+- 统计：`python tools/stats.py`
+- 打包安装程序：`py -3.8 tools/build_exe.py`（Nuitka，单文件）
+
+## 关键约束
+
+- 译文 GBK 字节数必须 `<=` 原文 ASCII 字节数；超出即拒绝。
+- 只改 `.rdata` / `.data`；字面量左右必须为 `0x00`。
+- 界面上的两行文本在二进制里是一条含 `0x0A` 的字面量。
+- 单 token 标签（`Add`、`Quit`）必须在词条里用 `files` 限定作用文件。
+- 不译标识符：窗口类名、`.uir` 类型令牌、注册表值、配置字面值、扩展名、函数名、厂商名。
+- 目标机器代码页必须为 936（GBK）。
+
+## 可选
+
+- [tools/](tools/)：补丁引擎、消息目录读写、校验与打包脚本
+- [tm/](tm/)：译文数据，唯一人工维护的目录

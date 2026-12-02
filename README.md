@@ -7,6 +7,29 @@
 修改仅涉及界面文本，不改变编译流程、调试行为、生成代码与工程文件格式。
 需要恢复英文界面时，可使用安装程序的还原功能。
 
+## English
+
+Unofficial Simplified Chinese interface pack for National Instruments LabWindows/CVI 2015.
+
+- **Target:** CVI 2015 (15.0.0.408), 32-bit IDE; Windows 7 SP1 – 11; system ANSI code page 936 (GBK).
+- **Method:** in-place overwrite of NUL-terminated ASCII literals in `.rdata` / `.data`
+  plus the runtime message catalogue `bin\cvimsgs.txt`. Code, PE headers, project files
+  and generated code are not modified.
+- **No vendor binaries are distributed.** The installer reads the local CVI copy and
+  builds the patch on the user's machine.
+- **Install (non-interactive):**
+  `LabWindowsCVI-zh_CN-v1.0-x64.exe --cvi "C:\...\CVI2015" --yes`
+  Add `--check` to inspect the installation state, `--dry-run` to preview, `--json` for
+  machine-readable output.
+- **Restore:** the same executable with `--restore`.
+- **Build from source:** `build.bat "<CVI root>"`, then `install.bat`.
+- **Coverage:** 8184/8586 runtime messages (95.3%), 274 embedded strings, 23 welcome-page
+  strings. Scope limits: `docs/COVERAGE.md` §7.
+- **License:** code MIT, translations CC BY-NC-SA 4.0 — see `NOTICE`.
+
+Entry points for automated agents: [`AGENTS.md`](AGENTS.md) (workflow and hard constraints)
+and [`llms.txt`](llms.txt) (document index).
+
 ## 1. 项目用途与范围
 
 - 将 CVI 集成开发环境的菜单、对话框、按钮、状态提示、编译与链接诊断、
@@ -20,9 +43,14 @@
 | 通道 | 已汉化 | 总量 | 比例 |
 | --- | --- | --- | --- |
 | 运行时消息目录 `bin\cvimsgs.txt` | 8184 条 | 8586 条 | 95.3% |
-| 二进制内嵌字符串（8 个文件） | 169 处 | 169 处 | 100% |
+| 二进制内嵌字符串（8 个文件） | 274 处 | 词表收录 274 处 | — |
 | 欢迎页 `welcome.ini` + `welcome_page.dll` | 23 条 | 23 条 | 100% |
 | 帮助文档 `*.chm` | 不在交付范围 | — | — |
+
+「二进制内嵌字符串」的分母是词表收录数，不是界面字符串全集。工具类程序（Format Wizard、
+Icon Editor、UIR Conversion）的面板标签内联在 UIR 结构中，GUI Localization Utility 的主面板
+与窗口标题分别位于 UIR 结构和版本资源，均不在「NUL 结尾字面量」这条通道内；这些程序的
+对话框与共用调色板已完成中文化。范围说明见 [docs/COVERAGE.md](docs/COVERAGE.md) 第七节。
 
 未翻译条目均为函数名、窗口类名、`.uir` 类型标识、配置字面值、代码示例及厂商名称。
 逐条判定理由见 [docs/UNTRANSLATED.md](docs/UNTRANSLATED.md)。
@@ -65,6 +93,10 @@
 安装目录，并返回非零退出码。
 
 安装程序不写入注册表，不创建系统服务或开机启动项。
+
+脚本调用可加 `--yes` 跳过结束前的回车等待；`--check` 只报告状态、进程占用与可写性，
+`--dry-run` 生成载荷并列出将写入的文件但不修改安装目录，`--json` 输出单个 JSON 对象
+（含 `exitCode`、`status` 与文件清单）。
 
 ### 3.2 使用批处理脚本
 
@@ -214,6 +246,8 @@ LabWindowsCVI-zh_CN/
 ├─ tm/*.tsv                 译文表，唯一人工维护的数据
 ├─ assets/icon.ico          安装程序图标
 ├─ docs/                    术语表、覆盖率、原理、未译清单
+├─ AGENTS.md                构建与校验流程、数据格式、约束（供自动化代理）
+├─ llms.txt                 文档索引
 ├─ .github/workflows/ci.yml 语法与译文表自动检查
 ├─ build.bat                生成载荷
 ├─ install.bat              备份并写入
@@ -230,6 +264,8 @@ LabWindowsCVI-zh_CN/
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | 术语表与译名约定 |
 | [docs/COVERAGE.md](docs/COVERAGE.md) | 覆盖率与分区明细 |
 | [docs/UNTRANSLATED.md](docs/UNTRANSLATED.md) | 保留英文的条目及判定理由 |
+| [AGENTS.md](AGENTS.md) | 自动化代理的构建流程与约束 |
+| [llms.txt](llms.txt) | 供检索工具读取的文档索引 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
 | [NOTICE](NOTICE) | 分层授权与第三方权利说明 |
 

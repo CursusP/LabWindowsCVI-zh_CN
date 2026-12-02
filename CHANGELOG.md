@@ -1,5 +1,28 @@
 # 更新日志
 
+## 未发布
+
+**新增**
+
+- 工具类程序界面补译：`UI to Code Converter`（uiconv.exe）的面板、按钮、选项与消息；
+  `CVI GUI Localization Utility`（localui.exe）的对话框与属性树标签。
+  二进制通道由 169 处增至 274 处。
+- 安装程序新增 `--check`（只预检）、`--dry-run`（只预演）、`--json`（结构化输出），
+  配合已有的 `--yes` 可用于脚本与自动化代理。
+- `AGENTS.md` 与 `llms.txt`：构建、校验流程与数据格式说明，便于自动化工具读取。
+
+**修复**
+
+- `patch.py`：词条可写 `files` 限定作用文件，使 `Add`、`Quit`、`File` 这类单 token 标签
+  在指定二进制内可译，同名短标签不会波及别处。
+- 词表按"含 `0x0A` 的完整字面量"收录两行文本。
+- README/COVERAGE 的"169 处 / 100%"改为"已收录 274 处"，并注明分母为词表条目数。
+
+**范围**
+
+- `fmtwz.exe`、`iconedit.exe`、`convuir.exe` 的面板，以及 `localui.exe` 的主面板、菜单、
+  窗口标题不在当前通道内（UIR 内联结构、`RT_VERSION`），说明见 `docs/COVERAGE.md` 第七节。
+
 ## v1.0 — 2026-11-23
 
 首个发布版本。
